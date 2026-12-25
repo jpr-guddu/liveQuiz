@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>LiveQuiz Student Portal</title>
+        <link rel="stylesheet" href="style.css">
+        
+    </head>
+    <body>
+
+        <header class="navbar">
+            <h2>⚡ LiveQuiz</h2>
+            <span>Student Portal</span>
+        </header>
+
+        <main class="container">
+
+            <section id="registerSection" class="card center hidden">
+                <div class="icon">📝</div>
+                <h1>Student Registration</h1>
+                <p>Create your student account.</p>
+                <form id="registerForm">
+                    <label>Full Name</label>
+                    <input id="registerName" required maxlength="40">
+                    <label>Phone Number</label>
+                    <input id="registerPhone" required maxlength="15">
+                    <label>Email Address</label>
+                    <input id="registerEmail" type="email" required>
+                    <label>Password</label>
+                    <input id="registerPassword" type="password" minlength="6" required>
+                    <button class="btn" id="registerBtn">Create Account</button>
+                </form>
+                <p id="registerMessage" class="message hidden"></p>
+                <button class="auth-switch" id="showLoginBtn">Already registered? Login</button>
+            </section>
+
+            <section id="loginSection" class="card center hidden">
+                <div class="icon">🔐</div>
+                <h1>Student Login</h1>
+                <p>Login with your email and password.</p>
+                <form id="loginForm">
+                    <label>Email Address</label>
+                    <input id="loginEmail" type="email" required>
+                    <label>Password</label>
+                    <input id="loginPassword" type="password" required>
+                    <button class="btn" id="loginBtn">Login</button>
+                </form>
+                <p id="loginMessage" class="message hidden"></p>
+                <button class="auth-switch" id="forgotBtn">Forgot Password?</button><br>
+                <button class="auth-switch" id="showRegisterBtn">New Student? Register</button>
+            </section>
+
+            <section id="forgotSection" class="card center hidden">
+                <div class="icon">📧</div>
+                <h1>Reset Password</h1>
+                <form id="forgotForm">
+                    <label>Registered Email</label>
+                    <input id="resetEmail" type="email" required>
+                    <button class="btn" id="resetBtn">Send Reset Link</button>
+                </form>
+                <p id="resetMessage" class="message hidden"></p>
+                <button class="auth-switch" id="backLoginBtn">Back to Login</button>
+            </section>
+
+            <section id="accountBar" class="card hidden">
+                <div class="student-badge">
+                    Logged in: <strong id="profileName"></strong><br>
+                    Student ID: <strong id="profileStudentId"></strong>
+                </div>
+                <button class="auth-switch" id="logoutBtn">Logout</button>
+            </section>
+
+            <section id="joinSection" class="card center hidden">
+                <div class="icon">🎓</div>
+                <h1>Join Live Quiz</h1>
+                <p>Enter the room code shared by your teacher.</p>
+                <form id="joinForm">
+                    <label>Room Code</label>
+                    <input id="roomCode" maxlength="6" required>
+                    <button class="btn" id="joinBtn">Join Quiz</button>
+                </form>
+                <p id="joinMessage" class="status hidden"></p>
+            </section>
+
+            <section id="waitingSection" class="card center hidden">
+                <div class="icon">⏳</div>
+                <h2>Waiting for Admin</h2>
+                <p>You have successfully joined the quiz.</p>
+                <div class="status">Room Code: <strong id="waitingRoomCode"></strong></div>
+                <p id="waitingStatus" style="margin-top:20px">Waiting for quiz to start...</p>
+            </section>
+
+            <section id="quizSection" class="card hidden">
+                <h2>Quiz Information</h2>
+                <div class="student-badge">
+                    <strong>Class:</strong> <span id="quizClass">—</span><br>
+                    <strong>Subject:</strong> <span id="quizSubject">—</span><br>
+                    <strong>Student ID:</strong> <span id="quizStudentId">—</span>
+                </div>
+                <h3>Question Progress</h3>
+                <div class="progress-info">
+                    <span id="progressText">0 of 0 questions</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="question-progress" id="questionProgress"></div>
+                <div class="legend">🟢 Submitted &nbsp;&nbsp; ⚪ Not submitted</div>
+
+                <div class="quiz-header">
+                    <span id="questionNumber">Question 1</span>
+                    <span class="timer" id="timer">00:00</span>
+                </div>
+
+                <h2 class="question" id="questionText">Waiting for Admin...</h2>
+                <div class="options" id="answerOptions"></div>
+                <button class="btn" id="submitAnswerBtn" disabled>Submit Answer</button>
+                <p id="answerMessage" class="status hidden"></p>
+            </section>
+
+            <section id="resultSection" class="card center hidden">
+                <div class="icon">🏆</div>
+                <h1>Quiz Finished!</h1>
+                <p>Thank you for participating.</p>
+                <div class="status">Your score: <strong id="finalScore">0</strong></div>
+                <h2 style="margin-top:25px">Leaderboard</h2>
+                <div id="leaderboard"></div>
+            </section>
+
+        </main>
+        <footer>© 2026 LiveQuiz - Student Portal</footer>
+        <script type="module" src="script.js"></script>
+    </body>
+</html>
