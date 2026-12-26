@@ -13,7 +13,7 @@
 
         <header class="navbar">
             <h2>⚡ LiveQuiz</h2>
-            <span>Student Portal</span>
+            <button class="auth-switch" id="backHomeBtn" disabled>☰</button>
         </header>
 
         <main class="container">
@@ -75,19 +75,19 @@
 
             <section id="joinSection" class="card center hidden">
                 <div class="icon">🎓</div>
-                <h1>Join Live Quiz</h1>
-                <p>Enter the room code shared by your teacher.</p>
+                <h1>Live Quiz</h1>
+                <p>Enter the room code shared by Guddu Sir.</p>
                 <form id="joinForm">
                     <label>Room Code</label>
                     <input id="roomCode" maxlength="6" required>
-                    <button class="btn" id="joinBtn">Join Quiz</button>
+                    <button class="btn" id="joinBtn">Join</button>
                 </form>
                 <p id="joinMessage" class="status hidden"></p>
             </section>
 
             <section id="waitingSection" class="card center hidden">
                 <div class="icon">⏳</div>
-                <h2>Waiting for Admin</h2>
+                <h2>Waiting for Guddu Sir</h2>
                 <p>You have successfully joined the quiz.</p>
                 <div class="status">Room Code: <strong id="waitingRoomCode"></strong></div>
                 <p id="waitingStatus" style="margin-top:20px">Waiting for quiz to start...</p>
